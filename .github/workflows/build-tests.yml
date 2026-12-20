@@ -40,6 +40,8 @@ jobs:
 
     - name: Install dependencies
       run: dotnet restore myNOC.WeatherLink.slnx --warnaserror
+    - name: Report stable NuGet updates
+      run: dotnet package list --project myNOC.WeatherLink.slnx --outdated --no-restore
 
     - name: Build
       env:
