@@ -4,12 +4,14 @@ on:
   pull_request:
     branches:
       - main
-  push:
-    branches-ignore: [main]
   workflow_dispatch:
 
 permissions:
   contents: read
+
+concurrency:
+  group: validation-${{ github.event.pull_request.number || github.run_id }}
+  cancel-in-progress: true
 
 jobs:
   build-test:
@@ -40,6 +42,8 @@ jobs:
 
     - name: Install dependencies
       run: dotnet restore myNOC.WeatherLink.slnx --warnaserror
+    - name: Report stable NuGet updates
+      run: dotnet package list --project myNOC.WeatherLink.slnx --outdated --no-restore
 
     - name: Build
       env:
