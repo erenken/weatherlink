@@ -35,7 +35,7 @@ dotnet test myNOC.WeatherLink.slnx --configuration Release --no-build --no-resto
 ```
 
 The [Build and Test workflow](.github/workflows/build-tests.yml) runs for pull requests targeting
-`main`, pushes to other branches, and manual runs. The
+`main` and for manual runs. The
 [Release workflow](.github/workflows/release.yml) runs on pushes to `main` and can also be run
 manually on `main`. Both workflows build and test .NET 10 and .NET 11, calculate versions with
 GitVersion 6.8.2, and pack the library and portable symbols. Only the release workflow publishes to
@@ -72,7 +72,7 @@ The next stable version is pinned to `1.0.1` in [GitVersion.yml](GitVersion.yml)
 published in error and must not be reused. This is a one-time `next-version` override; remove it
 after `v1.0.1` is tagged so subsequent releases use Git tags and commit-message increments.
 
-Branches named `work/*` or `work-*` produce `alpha` previews with a minor increment, such as
+Branches named `work/*` produce `alpha` previews with a minor increment, such as
 `1.3.0-alpha.2`. Other branches and pull requests use GitHubFlow's branch or pull-request labels.
 These pipelines pack previews for validation but do not publish them. A work branch's minor preview
 version does not itself request a minor release on `main`.
